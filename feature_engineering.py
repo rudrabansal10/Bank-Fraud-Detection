@@ -51,7 +51,7 @@ def feature_engineering(df):
         df['dob'] = pd.to_datetime(df['dob'], errors='coerce')
         df['age'] = (pd.Timestamp.now() - df['dob']).dt.days // 365
 
-    # LOCATION BEHAVIOR
+    # LOCATION BEHAVIOR 
     df['same_location'] = (df['distance'] < df['distance'].median()).astype(int)
 
     # TIME FREQUENCY
